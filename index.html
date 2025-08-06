@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Work Productivity Copilot - Implementation Guide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="mockup">UI/UX Mockup</button>
+            <button class="tab-btn" data-tab="architecture">Architecture</button>
+            <button class="tab-btn" data-tab="flutter-code">Flutter Code</button>
+            <button class="tab-btn" data-tab="api-design">API Design</button>
+        </nav>
+
+        <!-- UI/UX Mockup Tab -->
+        <div id="mockup" class="tab-content active">
+            <div class="phone-mockup">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <!-- Status Bar -->
+                        <div class="status-bar">
+                            <span class="time">9:41</span>
+                            <div class="status-icons">
+                                <i class="fas fa-signal"></i>
+                                <i class="fas fa-wifi"></i>
+                                <i class="fas fa-battery-three-quarters"></i>
+                            </div>
+                        </div>
+
+                        <!-- App Header -->
+                        <div class="app-header">
+                            <h1><i class="fas fa-robot"></i> Work Copilot</h1>
+                            <button class="settings-btn"><i class="fas fa-cog"></i></button>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="main-content">
+                            <!-- Action Buttons -->
+                            <div class="action-buttons">
+                                <button class="action-btn voice-btn" id="voiceBtn">
+                                    <i class="fas fa-microphone"></i>
+                                    <span>Voice Command</span>
+                                    <div class="status-indicator" id="voiceStatus"></div>
+                                </button>
+                                
+                                <button class="action-btn screen-btn" id="screenBtn">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Analyze Screen</span>
+                                    <div class="status-indicator" id="screenStatus"></div>
+                                </button>
+                            </div>
+
+                            <!-- Sensor Data -->
+                            <div class="sensor-panel">
+                                <h3><i class="fas fa-satellite-dish"></i> Sensor Context</h3>
+                                <div class="sensor-grid">
+                                    <div class="sensor-item">
+                                        <span class="sensor-label">Motion</span>
+                                        <span class="sensor-value" id="motion">Still</span>
+                                    </div>
+                                    <div class="sensor-item">
+                                        <span class="sensor-label">Light</span>
+                                        <span class="sensor-value" id="light">Bright</span>
+                                    </div>
+                                    <div class="sensor-item">
+                                        <span class="sensor-label">Orientation</span>
+                                        <span class="sensor-value" id="orientation">Portrait</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AI Response Area -->
+                            <div class="response-area">
+                                <h3><i class="fas fa-brain"></i> AI Assistant</h3>
+                                <div class="chat-container" id="chatContainer">
+                                    <div class="welcome-message">
+                                        <p>👋 Ready to help! Use voice commands or screen analysis to get started.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Actions -->
+                            <div class="quick-actions">
+                                <button class="quick-btn" id="journalBtn">
+                                    <i class="fas fa-book"></i>
+                                    <span>My Journals</span>
+                                </button>
+                                <button class="quick-btn" id="clearBtn">
+                                    <i class="fas fa-trash"></i>
+                                    <span>Clear Chat</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Architecture Tab -->
+        <div id="architecture" class="tab-content">
+            <div class="doc-content">
+                <h2>🏗️ Technical Architecture</h2>
+                
+                <div class="architecture-section">
+                    <h3>1. Core Components Overview</h3>
+                    <div class="component-diagram">
+                        <div class="component-box ui-layer">
+                            <h4>UI Layer (FlutterFlow)</h4>
+                            <ul>
+                                <li>Voice Command Button</li>
+                                <li>Screen Analysis Button</li>
+                                <li>Chat Interface</li>
+                                <li>Settings Screen</li>
+                                <li>Journal History</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="component-box service-layer">
+                            <h4>Service Layer (Custom Code)</h4>
+                            <ul>
+                                <li>Voice Recognition Service</li>
+                                <li>Screen Capture Service</li>
+                                <li>OCR Processing Service</li>
+                                <li>Sensor Data Service</li>
+                                <li>AI Model Service</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="component-box data-layer">
+                            <h4>Data Layer</h4>
+                            <ul>
+                                <li>SQLite Database</li>
+                                <li>Local File Storage</li>
+                                <li>Model Cache</li>
+                                <li>Session Management</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="component-box native-layer">
+                            <h4>Native Layer</h4>
+                            <ul>
+                                <li>Whisper.cpp Integration</li>
+                                <li>Gemma 3n Model</li>
+                                <li>Tesseract OCR</li>
+                                <li>Platform Channels</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="architecture-section">
+                    <h3>2. Data Flow Architecture</h3>
+                    <div class="flow-diagram">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Input Capture</h4>
+                                <p>Voice → STT or Screen → OCR</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Context Gathering</h4>
+                                <p>Sensor data + User input</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>AI Processing</h4>
+                                <p>Gemma 3n inference</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Response & Storage</h4>
+                                <p>Display + Journal save</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="architecture-section">
+                    <h3>3. Privacy & Security Architecture</h3>
+                    <div class="privacy-features">
+                        <div class="privacy-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>On-Device Processing</h4>
+                            <p>All AI inference happens locally using Gemma 3n</p>
+                        </div>
+                        <div class="privacy-item">
+                            <i class="fas fa-database"></i>
+                            <h4>Local Storage Only</h4>
+                            <p>SQLite database with encrypted sensitive data</p>
+                        </div>
+                        <div class="privacy-item">
+                            <i class="fas fa-wifi-slash"></i>
+                            <h4>Offline First</h4>
+                            <p>No network requests for core functionality</p>
+                        </div>
+                        <div class="privacy-item">
+                            <i class="fas fa-user-secret"></i>
+                            <h4>Data Isolation</h4>
+                            <p>App sandbox prevents data leakage</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flutter Code Tab -->
+        <div id="flutter-code" class="tab-content">
+            <div class="doc-content">
+                <h2>📱 Flutter Implementation Code</h2>
+                
+                <div class="code-section">
+                    <h3>1. Voice Recognition Service</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>voice_service.dart</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <pre><code>import 'dart:ffi';
+import 'dart:io';
+import 'package:ffi/ffi.dart';
+
+class VoiceRecognitionService {
+  static const String _libName = 'whisper_cpp';
+  late final DynamicLibrary _whisperLib;
+  
+  VoiceRecognitionService() {
+    _whisperLib = Platform.isAndroid
+        ? DynamicLibrary.open('lib$_libName.so')
+        : DynamicLibrary.process();
+  }
+  
+  Future<String> transcribeAudio(String audioPath) async {
+    try {
+      // Initialize Whisper model
+      final initWhisper = _whisperLib.lookupFunction<
+          Pointer<Void> Function(Pointer<Utf8>),
+          Pointer<Void> Function(Pointer<Utf8>)>('whisper_init');
+      
+      final modelPath = 'assets/models/whisper-base.bin'.toNativeUtf8();
+      final ctx = initWhisper(modelPath);
+      
+      if (ctx == nullptr) {
+        throw Exception('Failed to initialize Whisper model');
+      }
+      
+      // Transcribe audio
+      final transcribe = _whisperLib.lookupFunction<
+          Pointer<Utf8> Function(Pointer<Void>, Pointer<Utf8>),
+          Pointer<Utf8> Function(Pointer<Void>, Pointer<Utf8>)>('whisper_transcribe');
+      
+      final audioPathNative = audioPath.toNativeUtf8();
+      final result = transcribe(ctx, audioPathNative);
+      
+      final transcription = result.toDartString();
+      
+      // Cleanup
+      malloc.free(modelPath);
+      malloc.free(audioPathNative);
+      
+      return transcription;
+    } catch (e) {
+      throw Exception('Voice transcription failed: $e');
+    }
+  }
+  
+  Future<void> startRecording() async {
+    // Implementation for audio recording
+    // Use audio recording plugin like record or flutter_sound
+  }
+  
+  Future<String> stopRecording() async {
+    // Stop recording and return file path
+    return 'path/to/recorded/audio.wav';
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="code-section">
+                    <h3>2. Screen Capture & OCR Service</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>screen_analysis_service.dart</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <pre><code>import 'dart:io';
+import 'dart:typed_data';
+import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
+import 'package:screenshot/screenshot.dart';
+
+class ScreenAnalysisService {
+  final TextRecognizer _textRecognizer = TextRecognizer();
+  final ScreenshotController _screenshotController = ScreenshotController();
+  
+  Future<String> captureAndAnalyzeScreen() async {
+    try {
+      // Capture screenshot
+      final Uint8List? imageBytes = await _screenshotController.capture(
+        delay: const Duration(milliseconds: 10),
+      );
+      
+      if (imageBytes == null) {
+        throw Exception('Failed to capture screenshot');
+      }
+      
+      // Save temporarily for OCR processing
+      final tempDir = Directory.systemTemp;
+      final tempFile = File('${tempDir.path}/temp_screenshot.png');
+      await tempFile.writeAsBytes(imageBytes);
+      
+      // Perform OCR
+      final inputImage = InputImage.fromFilePath(tempFile.path);
+      final RecognizedText recognizedText = await _textRecognizer.processImage(inputImage);
+      
+      // Extract text
+      String extractedText = '';
+      for (TextBlock block in recognizedText.blocks) {
+        for (TextLine line in block.lines) {
+          extractedText += '${line.text}\n';
+        }
+      }
+      
+      // Cleanup
+      await tempFile.delete();
+      
+      return extractedText.trim();
+    } catch (e) {
+      throw Exception('Screen analysis failed: $e');
+    }
+  }
+  
+  Future<Map<String, dynamic>> getScreenContext() async {
+    final text = await captureAndAnalyzeScreen();
+    
+    return {
+      'timestamp': DateTime.now().toIso8601String(),
+      'extracted_text': text,
+      'text_length': text.length,
+      'has_content': text.isNotEmpty,
+    };
+  }
+  
+  void dispose() {
+    _textRecognizer.close();
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="code-section">
+                    <h3>3. AI Model Service (Gemma 3n Integration)</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>ai_model_service.dart</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <pre><code>import 'dart:ffi';
+import 'dart:io';
+import 'package:ffi/ffi.dart';
+
+class AIModelService {
+  static const String _libName = 'llama_cpp';
+  late final DynamicLibrary _llamaLib;
+  Pointer<Void>? _modelContext;
+  
+  AIModelService() {
+    _llamaLib = Platform.isAndroid
+        ? DynamicLibrary.open('lib$_libName.so')
+        : DynamicLibrary.process();
+  }
+  
+  Future<void> initializeModel() async {
+    try {
+      final initModel = _llamaLib.lookupFunction<
+          Pointer<Void> Function(Pointer<Utf8>),
+          Pointer<Void> Function(Pointer<Utf8>)>('llama_init_model');
+      
+      final modelPath = 'assets/models/gemma-3n-4bit.gguf'.toNativeUtf8();
+      _modelContext = initModel(modelPath);
+      
+      if (_modelContext == nullptr) {
+        throw Exception('Failed to initialize Gemma 3n model');
+      }
+      
+      malloc.free(modelPath);
+    } catch (e) {
+      throw Exception('Model initialization failed: $e');
+    }
+  }
+  
+  Future<String> generateResponse({
+    required String voiceInput,
+    required String screenText,
+    required Map<String, dynamic> sensorData,
+  }) async {
+    if (_modelContext == nullptr) {
+      await initializeModel();
+    }
+    
+    try {
+      // Construct prompt
+      final prompt = _buildPrompt(voiceInput, screenText, sensorData);
+      
+      // Generate response
+      final generate = _llamaLib.lookupFunction<
+          Pointer<Utf8> Function(Pointer<Void>, Pointer<Utf8>),
+          Pointer<Utf8> Function(Pointer<Void>, Pointer<Utf8>)>('llama_generate');
+      
+      final promptNative = prompt.toNativeUtf8();
+      final result = generate(_modelContext!, promptNative);
+      
+      final response = result.toDartString();
+      
+      // Cleanup
+      malloc.free(promptNative);
+      
+      return response;
+    } catch (e) {
+      throw Exception('AI generation failed: $e');
+    }
+  }
+  
+  String _buildPrompt(String voice, String screen, Map<String, dynamic> sensors) {
+    return '''
+You are a helpful AI assistant running on a mobile device. Analyze the context and provide actionable advice.
+
+Context:
+- Voice Command: "$voice"
+- Screen Content: "$screen"
+- Sensor Data: ${sensors.toString()}
+- Current Time: ${DateTime.now().toString()}
+
+Please provide a concise, helpful response based on this information. Focus on practical actions the user can take.
+
+Response:''';
+  }
+  
+  void dispose() {
+    if (_modelContext != nullptr) {
+      final cleanup = _llamaLib.lookupFunction<
+          Void Function(Pointer<Void>),
+          void Function(Pointer<Void>)>('llama_cleanup');
+      cleanup(_modelContext!);
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="code-section">
+                    <h3>4. Sensor Data Service</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>sensor_service.dart</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <pre><code>import 'dart:async';
+import 'package:sensors_plus/sensors_plus.dart';
+
+class SensorService {
+  StreamSubscription<AccelerometerEvent>? _accelerometerSubscription;
+  StreamSubscription<GyroscopeEvent>? _gyroscopeSubscription;
+  StreamSubscription<MagnetometerEvent>? _magnetometerSubscription;
+  
+  Map<String, dynamic> _currentSensorData = {
+    'motion_state': 'still',
+    'orientation': 'portrait',
+    'light_level': 'unknown',
+    'compass_heading': 0.0,
+  };
+  
+  void startSensorMonitoring() {
+    // Monitor accelerometer for motion detection
+    _accelerometerSubscription = accelerometerEvents.listen((event) {
+      final magnitude = _calculateMagnitude(event.x, event.y, event.z);
+      _currentSensorData['motion_state'] = magnitude > 2.0 ? 'moving' : 'still';
+      _currentSensorData['acceleration'] = {
+        'x': event.x,
+        'y': event.y,
+        'z': event.z,
+        'magnitude': magnitude,
+      };
+    });
+    
+    // Monitor gyroscope for orientation
+    _gyroscopeSubscription = gyroscopeEvents.listen((event) {
+      _currentSensorData['rotation'] = {
+        'x': event.x,
+        'y': event.y,
+        'z': event.z,
+      };
+      
+      // Simple orientation detection
+      if (event.x.abs() > event.y.abs()) {
+        _currentSensorData['orientation'] = 'landscape';
+      } else {
+        _currentSensorData['orientation'] = 'portrait';
+      }
+    });
+    
+    // Monitor magnetometer for compass
+    _magnetometerSubscription = magnetometerEvents.listen((event) {
+      final heading = _calculateHeading(event.x, event.y);
+      _currentSensorData['compass_heading'] = heading;
+      _currentSensorData['magnetic_field'] = {
+        'x': event.x,
+        'y': event.y,
+        'z': event.z,
+      };
+    });
+  }
+  
+  Map<String, dynamic> getCurrentSensorData() {
+    return Map.from(_currentSensorData)..addAll({
+      'timestamp': DateTime.now().toIso8601String(),
+      'battery_level': 'unknown', // Would need battery_plus plugin
+      'network_status': 'offline', // Assuming offline mode
+    });
+  }
+  
+  double _calculateMagnitude(double x, double y, double z) {
+    return (x * x + y * y + z * z).sqrt();
+  }
+  
+  double _calculateHeading(double x, double y) {
+    return (atan2(y, x) * 180 / pi + 360) % 360;
+  }
+  
+  void stopSensorMonitoring() {
+    _accelerometerSubscription?.cancel();
+    _gyroscopeSubscription?.cancel();
+    _magnetometerSubscription?.cancel();
+  }
+  
+  void dispose() {
+    stopSensorMonitoring();
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="code-section">
+                    <h3>5. Main App Controller</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>app_controller.dart</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <pre><code>import 'package:flutter/material.dart';
+import 'voice_service.dart';
+import 'screen_analysis_service.dart';
+import 'ai_model_service.dart';
+import 'sensor_service.dart';
+import 'database_service.dart';
+
+class AppController extends ChangeNotifier {
+  final VoiceRecognitionService _voiceService = VoiceRecognitionService();
+  final ScreenAnalysisService _screenService = ScreenAnalysisService();
+  final AIModelService _aiService = AIModelService();
+  final SensorService _sensorService = SensorService();
+  final DatabaseService _dbService = DatabaseService();
+  
+  bool _isProcessing = false;
+  String _currentResponse = '';
+  List<Map<String, dynamic>> _chatHistory = [];
+  
+  bool get isProcessing => _isProcessing;
+  String get currentResponse => _currentResponse;
+  List<Map<String, dynamic>> get chatHistory => _chatHistory;
+  
+  Future<void> initialize() async {
+    await _aiService.initializeModel();
+    await _dbService.initialize();
+    _sensorService.startSensorMonitoring();
+    
+    // Load chat history
+    _chatHistory = await _dbService.getChatHistory();
+    notifyListeners();
+  }
+  
+  Future<void> processVoiceCommand() async {
+    if (_isProcessing) return;
+    
+    _setProcessing(true);
+    
+    try {
+      // Record and transcribe voice
+      await _voiceService.startRecording();
+      await Future.delayed(const Duration(seconds: 3)); // Recording duration
+      final audioPath = await _voiceService.stopRecording();
+      final voiceInput = await _voiceService.transcribeAudio(audioPath);
+      
+      // Get current context
+      final screenContext = await _screenService.getScreenContext();
+      final sensorData = _sensorService.getCurrentSensorData();
+      
+      // Generate AI response
+      final response = await _aiService.generateResponse(
+        voiceInput: voiceInput,
+        screenText: screenContext['extracted_text'] ?? '',
+        sensorData: sensorData,
+      );
+      
+      // Save to database
+      final sessionData = {
+        'timestamp': DateTime.now().toIso8601String(),
+        'input_type': 'voice',
+        'voice_input': voiceInput,
+        'screen_text': screenContext['extracted_text'],
+        'sensor_data': sensorData,
+        'ai_response': response,
+      };
+      
+      await _dbService.saveSession(sessionData);
+      
+      // Update UI
+      _chatHistory.add(sessionData);
+      _currentResponse = response;
+      
+    } catch (e) {
+      _currentResponse = 'Error: ${e.toString()}';
+    } finally {
+      _setProcessing(false);
+    }
+  }
+  
+  Future<void> processScreenAnalysis() async {
+    if (_isProcessing) return;
+    
+    _setProcessing(true);
+    
+    try {
+      // Analyze screen
+      final screenContext = await _screenService.getScreenContext();
+      final sensorData = _sensorService.getCurrentSensorData();
+      
+      // Generate AI response
+      final response = await _aiService.generateResponse(
+        voiceInput: 'Analyze this screen content',
+        screenText: screenContext['extracted_text'] ?? '',
+        sensorData: sensorData,
+      );
+      
+      // Save to database
+      final sessionData = {
+        'timestamp': DateTime.now().toIso8601String(),
+        'input_type': 'screen',
+        'voice_input': '',
+        'screen_text': screenContext['extracted_text'],
+        'sensor_data': sensorData,
+        'ai_response': response,
+      };
+      
+      await _dbService.saveSession(sessionData);
+      
+      // Update UI
+      _chatHistory.add(sessionData);
+      _currentResponse = response;
+      
+    } catch (e) {
+      _currentResponse = 'Error: ${e.toString()}';
+    } finally {
+      _setProcessing(false);
+    }
+  }
+  
+  void _setProcessing(bool processing) {
+    _isProcessing = processing;
+    notifyListeners();
+  }
+  
+  void clearChat() {
+    _chatHistory.clear();
+    _currentResponse = '';
+    _dbService.clearChatHistory();
+    notifyListeners();
+  }
+  
+  @override
+  void dispose() {
+    _voiceService.dispose();
+    _screenService.dispose();
+    _aiService.dispose();
+    _sensorService.dispose();
+    _dbService.dispose();
+    super.dispose();
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Design Tab -->
+        <div id="api-design" class="tab-content">
+            <div class="doc-content">
+                <h2>🔌 API Design & Data Flow</h2>
+                
+                <div class="api-section">
+                    <h3>1. Core Data Models</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>models.dart</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <pre><code>// Session Data Model
+class SessionData {
+  final String id;
+  final DateTime timestamp;
+  final String inputType; // 'voice' | 'screen' | 'mixed'
+  final String voiceInput;
+  final String screenText;
+  final Map<String, dynamic> sensorData;
+  final String aiResponse;
+  final bool isFavorite;
+  
+  SessionData({
+    required this.id,
+    required this.timestamp,
+    required this.inputType,
+    required this.voiceInput,
+    required this.screenText,
+    required this.sensorData,
+    required this.aiResponse,
+    this.isFavorite = false,
+  });
+  
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'timestamp': timestamp.toIso8601String(),
+    'input_type': inputType,
+    'voice_input': voiceInput,
+    'screen_text': screenText,
+    'sensor_data': sensorData,
+    'ai_response': aiResponse,
+    'is_favorite': isFavorite,
+  };
+  
+  factory SessionData.fromJson(Map<String, dynamic> json) => SessionData(
+    id: json['id'],
+    timestamp: DateTime.parse(json['timestamp']),
+    inputType: json['input_type'],
+    voiceInput: json['voice_input'],
+    screenText: json['screen_text'],
+    sensorData: json['sensor_data'],
+    aiResponse: json['ai_response'],
+    isFavorite: json['is_favorite'] ?? false,
+  );
+}
+
+// Sensor Context Model
+class SensorContext {
+  final DateTime timestamp;
+  final String motionState; // 'still' | 'moving' | 'shaking'
+  final String orientation; // 'portrait' | 'landscape'
+  final double compassHeading;
+  final Map<String, double> acceleration;
+  final Map<String, double> rotation;
+  final String lightLevel; // 'dark' | 'dim' | 'bright'
+  
+  SensorContext({
+    required this.timestamp,
+    required this.motionState,
+    required this.orientation,
+    required this.compassHeading,
+    required this.acceleration,
+    required this.rotation,
+    required this.lightLevel,
+  });
+  
+  Map<String, dynamic> toJson() => {
+    'timestamp': timestamp.toIso8601String(),
+    'motion_state': motionState,
+    'orientation': orientation,
+    'compass_heading': compassHeading,
+    'acceleration': acceleration,
+    'rotation': rotation,
+    'light_level': lightLevel,
+  };
+}
+
+// AI Request Model
+class AIRequest {
+  final String voiceInput;
+  final String screenText;
+  final SensorContext sensorContext;
+  final String requestType; // 'analyze' | 'command' | 'question'
+  
+  AIRequest({
+    required this.voiceInput,
+    required this.screenText,
+    required this.sensorContext,
+    required this.requestType,
+  });
+  
+  String buildPrompt() {
+    return '''
+Context Analysis Request:
+- Type: $requestType
+- Voice Input: "$voiceInput"
+- Screen Content: "$screenText"
+- Motion: ${sensorContext.motionState}
+- Orientation: ${sensorContext.orientation}
+- Time: ${sensorContext.timestamp}
+
+Please provide a helpful response based on this context.
+''';
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="api-section">
+                    <h3>2. Database Schema</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>database_service.dart</span>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <pre><code>import 'package:sqflite/sqflite.dart';
+import 'package:path/path.dart';
+
+class DatabaseService {
+  static Database? _database;
+  
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDatabase();
+    return _database!;
+  }
+  
+  Future<Database> _initDatabase() async {
+    String path = join(await getDatabasesPath(), 'copilot.db');
+    
+    return await openDatabase(
+      path,
+      version: 1,
+      onCreate: _createTables,
+    );
+  }
+  
+  Future<void> _createTables(Database db, int version) async {
+    // Sessions table
+    await db.execute('''
+      CREATE TABLE sessions (
+        id TEXT PRIMARY KEY,
+        timestamp TEXT NOT NULL,
+        input_type TEXT NOT NULL,
+        voice_input TEXT,
+        screen_text TEXT,
+        sensor_data TEXT,
+        ai_response TEXT NOT NULL,
+        is_favorite INTEGER DEFAULT 0,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+      )
+    ''');
+    
+    // User preferences table
+    await db.execute('''
+      CREATE TABLE preferences (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL,
+        updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+      )
+    ''');
+    
+    // Model cache table
+    await db.execute('''
+      CREATE TABLE model_cache (
+        model_name TEXT PRIMARY KEY,
+        file_path TEXT NOT NULL,
+        version TEXT,
+        size_bytes INTEGER,
+        last_used TEXT DEFAULT CURRENT_TIMESTAMP
+      )
+    ''');
+  }
+  
+  // Session operations
+  Future<void> saveSession(Map<String, dynamic> sessionData) async {
+    final db = await database;
+    await db.insert(
+      'sessions',
+      {
+        ...sessionData,
+        'sensor_data': jsonEncode(sessionData['sensor_data']),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+  
+  Future<List<Map<String, dynamic>>> getChatHistory({int limit = 50}) async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'sessions',
+      orderBy: 'timestamp DESC',
+      limit: limit,
+    );
+    
+    return maps.map((map) => {
+      ...map,
+      'sensor_data': jsonDecode(map['sensor_data']),
+    }).toList();
+  }
+  
+  Future<void> clearChatHistory() async {
+    final db = await database;
+    await db.delete('sessions');
+  }
+  
+  // Preferences operations
+  Future<void> setPreference(String key, String value) async {
+    final db = await database;
+    await db.insert(
+      'preferences',
+      {'key': key, 'value': value},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+  
+  Future<String?> getPreference(String key) async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'preferences',
+      where: 'key = ?',
+      whereArgs: [key],
+    );
+    
+    return maps.isNotEmpty ? maps.first['value'] : null;
+  }
+  
+  void dispose() {
+    _database?.close();
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="api-section">
+                    <h3>3. FlutterFlow Integration Points</h3>
+                    <div class="integration-grid">
+                        <div class="integration-item">
+                            <h4>🎤 Voice Command Action</h4>
+                            <div class="code-snippet">
+                                <strong>Custom Action:</strong> processVoiceCommand()<br>
+                                <strong>Trigger:</strong> Button onTap<br>
+                                <strong>State Update:</strong> isProcessing, currentResponse
+                            </div>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <h4>📱 Screen Analysis Action</h4>
+                            <div class="code-snippet">
+                                <strong>Custom Action:</strong> processScreenAnalysis()<br>
+                                <strong>Trigger:</strong> Button onTap<br>
+                                <strong>State Update:</strong> screenText, aiResponse
+                            </div>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <h4>💾 Data Persistence</h4>
+                            <div class="code-snippet">
+                                <strong>Custom Action:</strong> saveToJournal()<br>
+                                <strong>Trigger:</strong> Auto after AI response<br>
+                                <strong>Storage:</strong> SQLite database
+                            </div>
+                        </div>
+                        
+                        <div class="integration-item">
+                            <h4>⚙️ Settings Management</h4>
+                            <div class="code-snippet">
+                                <strong>Custom Action:</strong> updatePreferences()<br>
+                                <strong>Trigger:</strong> Settings screen changes<br>
+                                <strong>State:</strong> darkMode, offlineMode
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="api-section">
+                    <h3>4. Native Platform Integration</h3>
+                    <div class="platform-integration">
+                        <div class="platform-item">
+                            <h4>Android Platform Channel</h4>
+                            <div class="code-block">
+                                <pre><code>// android/app/src/main/kotlin/MainActivity.kt
+class MainActivity: FlutterActivity() {
+    private val CHANNEL = "com.copilot/native"
+    
+    override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "initWhisper" -> {
+                        // Initialize Whisper.cpp
+                        result.success("Whisper initialized")
+                    }
+                    "initGemma" -> {
+                        // Initialize Gemma 3n model
+                        result.success("Gemma initialized")
+                    }
+                    "captureScreen" -> {
+                        // Capture screen using MediaProjection
+                        result.success("Screen captured")
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
